@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#691C32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-app.png">
+  <title>FRAP Digital — Protección Civil Iztapalapa</title>
+  <style>
+    :root {
+      --guinda: #691C32;
+      --guinda-oscuro: #4D1324;
+      --guinda-suave: #F9EFF2;
+      --dorado: #BC955C;
+      --dorado-suave: #FAF4EA;
+      --fondo: #F4F5F7;
+      --blanco: #FFFFFF;
+      --texto: #1F242B;
+      --gris-borde: #D6D9DF;
+      --gris-texto: #5A6270;
+      --rojo: #C62828;
+      --amarillo: #F9A825;
+      --verde: #2E7D32;
+      --negro: #212121;
+      --radio: 10px;
+      --sombra: 0 2px 8px rgba(0, 0, 0, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.4;
+      padding-bottom: 92px;
+    }
+
+    /* ===== ENCABEZADO INSTITUCIONAL ===== */
+    .app-header {
+      background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-oscuro) 100%);
+      color: var(--blanco);
+      padding: 12px 16px;
+      border-bottom: 4px solid var(--dorado);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo-wrap {
+      background: var(--blanco);
+      border-radius: 8px;
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .header-logo-wrap img {
+      max-height: 40px;
+      max-width: 95px;
+      display: block;
+    }
+
+    .header-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-titles h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .header-titles p {
+      margin: 2px 0 0 0;
+      font-size: 0.76rem;
+      color: #F3DFBE;
+    }
+
+    .header-tools {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini-hdr {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--blanco);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mini-hdr:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    .container {
+      max-width: 960px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    /* ===== ACORDEONES ===== */
+    .accordion {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      margin-bottom: 12px;
+      box-shadow: var(--sombra);
+      border: 1px solid #E4E7EC;
+      overflow: hidden;
+    }
+
+    .acc-header {
+      width: 100%;
+      background: var(--blanco);
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      border-left: 5px solid var(--guinda);
+      transition: background 0.15s ease;
+    }
+
+    .acc-header:hover {
+      background: var(--guinda-suave);
+    }
+
+    .acc-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .acc-num {
+      background: var(--guinda);
+      color: var(--blanco);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .acc-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--guinda);
+    }
+
+    .acc-sub {
+      font-size: 0.74rem;
+      color: var(--gris-texto);
+      display: block;
+      font-weight: 400;
+    }
+
+    .acc-arrow {
+      font-size: 0.9rem;
+      color: var(--dorado);
+      font-weight: 700;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion.open .acc-arrow {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 14px 16px 18px 16px;
+      border-top: 1px solid #ECEEF2;
+    }
+
+    .accordion.open .acc-body {
+      display: block;
+    }
+
+    /* ===== GRIDS Y CAMPOS ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .header-titles h1 {
+        font-size: 0.9rem;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label.lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #363C47;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--texto);
+      background: var(--blanco);
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--guinda);
+      box-shadow: 0 0 0 3px rgba(105, 28, 50, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* ===== INPUT + BOTÓN RÁPIDO (HORA / GPS) ===== */
+    .input-action {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .input-action input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-now {
+      background: var(--dorado);
+      color: var(--blanco);
+      border: none;
+      border-radius: 8px;
+      padding: 0 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-now:active {
+      background: #9E7B47;
+    }
+
+    .btn-gps {
+      background: var(--guinda);
+      color: var(--blanco);
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-gps:active {
+      background: var(--guinda-oscuro);
+    }
+
+    /* ===== SUBSECCIONES Y CHIPS DE SELECCIÓN ===== */
+    .sub-hdr {
+      margin: 16px 0 8px 0;
+      padding: 6px 10px;
+      background: var(--dorado-suave);
+      border-left: 4px solid var(--dorado);
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #6B4F24;
+      text-transform: uppercase;
+    }
+
+    .sub-hdr:first-child {
+      margin-top: 0;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #363C47;
+      background: var(--blanco);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+
+    .chip-label input {
+      accent-color: var(--guinda);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+    }
+
+    .chip-label:has(input:checked) {
+      background: var(--guinda);
+      border-color: var(--guinda);
+      color: var(--blanco);
+    }
+
+    /* ===== TARJETAS DINÁMICAS (SIGNOS VITALES, FÁRMACOS, TIV) ===== */
+    .dyn-card {
+      border: 1.5px solid #E0D5C5;
+      background: #FCFBF9;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dyn-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #EAE2D6;
+    }
+
+    .dyn-card-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--guinda);
+    }
+
+    .btn-del {
+      background: #FDECEA;
+      color: var(--rojo);
+      border: 1px solid #F5C2C0;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add {
+      background: var(--guinda-suave);
+      color: var(--guinda);
+      border: 1.5px dashed var(--guinda);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-add:active {
+      background: #F0DAE1;
+    }
+
+    /* ===== PRIORIDAD COLORES ===== */
+    .prio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .prio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .prio-opt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.55;
+      transition: all 0.15s ease;
+    }
+
+    .prio-opt input {
+      display: none;
+    }
+
+    .prio-opt.p-rojo { background: var(--rojo); color: #FFF; }
+    .prio-opt.p-amarillo { background: var(--amarillo); color: #111; }
+    .prio-opt.p-verde { background: var(--verde); color: #FFF; }
+    .prio-opt.p-negro { background: var(--negro); color: #FFF; }
+
+    .prio-opt:has(input:checked) {
+      opacity: 1;
+      border-color: #000;
+      transform: scale(1.03);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .glasgow-badge {
+      background: var(--guinda);
+      color: var(--blanco);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    /* ===== SWITCH PARTO ===== */
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--guinda-suave);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #E8CBD3;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .toggle-box span {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--guinda);
+    }
+
+    .toggle-box input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--guinda);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      margin-top: 10px;
+    }
+
+    .ref-table th, .ref-table td {
+      border: 1px solid var(--gris-borde);
+      padding: 5px 6px;
+      text-align: left;
+    }
+
+    .ref-table th {
+      background: var(--dorado-suave);
+      color: #5C431D;
+    }
+
+    /* ===== PUPILAS VISUALES ===== */
+    .pupilas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .pupila-card {
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--blanco);
+      transition: all 0.15s ease;
+    }
+
+    .pupila-card input {
+      display: none;
+    }
+
+    .pupila-card:has(input:checked) {
+      border-color: var(--guinda);
+      background: var(--guinda-suave);
+      box-shadow: 0 0 0 2px rgba(105, 28, 50, 0.2);
+    }
+
+    .eyes-pair {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .eye-svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .pupila-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--texto);
+    }
+
+    /* ===== ESQUEMA CORPORAL CANVAS ===== */
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      background: #F4F1EC;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-dot.active {
+      border-color: #111;
+      transform: scale(1.1);
+    }
+
+    .btn-tool {
+      background: var(--blanco);
+      color: var(--texto);
+      border: 1px solid var(--gris-borde);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .body-canvas-wrap {
+      border: 2px solid var(--dorado);
+      border-radius: 10px;
+      background: var(--blanco);
+      overflow: hidden;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    #bodyCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* ===== FIRMAS DIGITALES ===== */
+    .sig-card {
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 10px;
+      padding: 10px;
+      background: #FAFAFA;
+    }
+
+    .sig-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--guinda);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .sig-canvas-wrap {
+      border: 1.5px dashed #999;
+      border-radius: 8px;
+      background: var(--blanco);
+      margin: 8px 0 6px 0;
+      overflow: hidden;
+    }
+
+    .sig-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sig-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--gris-texto);
+    }
+
+    /* ===== AVISO DE PRIVACIDAD ===== */
+    .privacy-box {
+      background: #F8F9FA;
+      border: 1px solid var(--gris-borde);
+      border-left: 4px solid var(--dorado);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      color: #444;
+      text-align: justify;
+      line-height: 1.35;
+      margin-top: 12px;
+    }
+
+    /* ===== BARRA INFERIOR FIJA DE ENVÍO ===== */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--blanco);
+      border-top: 2px solid var(--dorado);
+      padding: 10px 16px;
+      z-index: 90;
+      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .bottom-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-submit {
+      flex: 1;
+      background: var(--guinda);
+      color: var(--blanco);
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-submit:active {
+      background: var(--guinda-oscuro);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ===== OVERLAY DE CARGA Y PANTALLA DE ÉXITO ===== */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 16, 0.72);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--blanco);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border-top: 6px solid var(--guinda);
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 5px solid var(--guinda-suave);
+      border-top-color: var(--guinda);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin: 0 auto 14px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .folio-pill {
+      background: var(--guinda-suave);
+      border: 2px solid var(--guinda);
+      color: var(--guinda);
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-res {
+      padding: 11px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-res.primary { background: var(--guinda); color: #FFF; }
+    .btn-res.gold { background: var(--dorado); color: #FFF; }
+    .btn-res.wa { background: #1F8E47; color: #FFF; }
+    .btn-res.outline { background: #FFF; color: var(--guinda); border: 1.5px solid var(--guinda); }
+    .btn-res.full { grid-column: 1 / -1; }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 24px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 1000;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-logo-wrap" id="logoWrap">
+        <img id="appLogo" src="./icon-app.png" alt="Alcaldía Iztapalapa">
+      </div>
+      <div class="header-titles">
+        <h1>FRAP Digital — Protección Civil</h1>
+        <p>Registro Clínico de Atención Prehospitalaria • Alcaldía Iztapalapa</p>
+      </div>
+      <div class="header-tools">
+        <button type="button" class="btn-mini-hdr" onclick="toggleTodosAcordeones(true)">Abrir todo</button>
+        <button type="button" class="btn-mini-hdr" onclick="toggleTodosAcordeones(false)">Contraer</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="frapForm" onsubmit="return false;">
+
+      <!-- SECCIÓN 1 -->
+      <section class="accordion open" id="sec1">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec1')">
+          <div class="acc-header-left">
+            <span class="acc-num">1</span>
+            <div>
+              <div class="acc-title">Datos de la Unidad y Cronometría</div>
+              <span class="acc-sub">Tripulación, unidad, fecha y tiempos de respuesta</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="sub-hdr">Datos de la Unidad</div>
+          <div class="grid">
+            <div class="field">
+              <label class="lbl" for="fecha">Fecha</label>
+              <input type="date" id="fecha">
+            </div>
+            <div class="field">
+              <label class="lbl" for="noUnidad">No. Unidad</label>
+              <input type="text" id="noUnidad" placeholder="Ej. AMB-04 / PC-12">
+            </div>
+            <div class="field">
+              <label class="lbl" for="codigoRegulacion">Código de Regulación</label>
+              <input type="text" id="codigoRegulacion" placeholder="Código CRUM / Regulación">
+            </div>
+            <div class="field">
+              <label class="lbl" for="medico">Médico</label>
+              <input type="text" id="medico" placeholder="Nombre del médico">
+            </div>
+            <div class="field">
+              <label class="lbl" for="tum">T.U.M.</label>
+              <input type="text" id="tum" placeholder="Nombre del T.U.M.">
+            </div>
+            <div class="field">
+              <label class="lbl" for="operador">Operador</label>
+              <input type="text" id="operador" placeholder="Nombre del operador">
+            </div>
+            <div class="field full">
+              <label class="lbl" for="otroTripulacion">Otro (Tripulación / Apoyo)</label>
+              <input type="text" id="otroTripulacion" placeholder="Personal adicional si aplica">
+            </div>
+          </div>
+
+          <div class="sub-hdr">Cronometría (Toca "Ahora" para registrar la hora al instante)</div>
+          <div class="grid">
+            <div class="field">
+              <label class="lbl" for="hrOcurrencia">Hr Ocurrencia</label>
+              <div class="input-action">
+                <input type="time" id="hrOcurrencia">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrOcurrencia')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="hrDespacho">Hr Despacho</label>
+              <div class="input-action">
+                <input type="time" id="hrDespacho">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrDespacho')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="hrLlegadaLugar">Hr Llegada al Lugar</label>
+              <div class="input-action">
+                <input type="time" id="hrLlegadaLugar">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrLlegadaLugar')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="hrContacto">Hr de Contacto</label>
+              <div class="input-action">
+                <input type="time" id="hrContacto">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrContacto')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="hrSolicitudCrum">Hr Solicitud CRUM</label>
+              <div class="input-action">
+                <input type="time" id="hrSolicitudCrum">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrSolicitudCrum')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="hrAsignacionCrum">Hr Asignación CRUM</label>
+              <div class="input-action">
+                <input type="time" id="hrAsignacionCrum">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrAsignacionCrum')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="hrSalidaLugar">Hr Salida del Lugar</label>
+              <div class="input-action">
+                <input type="time" id="hrSalidaLugar">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrSalidaLugar')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="cronoHospital">Hospital (Cronometría)</label>
+              <input type="text" id="cronoHospital" placeholder="Nombre del hospital">
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <label class="chip-label" style="width: fit-content; margin-top: 16px;">
+                <input type="checkbox" id="cronoPuente"> Hospital Puente
+              </label>
+            </div>
+            <div class="field">
+              <label class="lbl" for="hrArriboHospital">Hr Arribo al Hospital</label>
+              <div class="input-action">
+                <input type="time" id="hrArriboHospital">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrArriboHospital')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="hrSalidaHospital">Hr Salida del Hospital</label>
+              <div class="input-action">
+                <input type="time" id="hrSalidaHospital">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('hrSalidaHospital')">Ahora</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section class="accordion" id="sec2">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec2')">
+          <div class="acc-header-left">
+            <span class="acc-num">2</span>
+            <div>
+              <div class="acc-title">Ubicación y Datos del Paciente</div>
+              <span class="acc-sub">Dirección, GPS, identificación, fe de ropa y derechohabiencia</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="sub-hdr">Ubicación del Servicio</div>
+          <div class="grid">
+            <div class="field full">
+              <label class="lbl" for="coordenadasGps">Coordenadas GPS (Opcional)</label>
+              <div class="input-action">
+                <input type="text" id="coordenadasGps" placeholder="Latitud, Longitud">
+                <button type="button" class="btn-gps" onclick="capturarGPS()">Obtener GPS</button>
+              </div>
+            </div>
+            <div class="field full">
+              <label class="lbl" for="calleNo">Calle y No.</label>
+              <input type="text" id="calleNo" placeholder="Calle, número exterior e interior">
+            </div>
+            <div class="field">
+              <label class="lbl" for="colonia">Colonia</label>
+              <input type="text" id="colonia" placeholder="Colonia o pueblo">
+            </div>
+            <div class="field">
+              <label class="lbl" for="alcaldia">Alcaldía</label>
+              <input type="text" id="alcaldia" value="Iztapalapa">
+            </div>
+            <div class="field full">
+              <label class="lbl" for="referencia">Referencia</label>
+              <input type="text" id="referencia" placeholder="Entre calles o punto de referencia">
+            </div>
+            <div class="field">
+              <label class="lbl" for="tomaConocimiento">Toma Conocimiento</label>
+              <input type="text" id="tomaConocimiento" placeholder="Patrulla, elemento o autoridad">
+            </div>
+          </div>
+
+          <div class="sub-hdr">Datos del Paciente</div>
+          <div class="grid">
+            <div class="field full">
+              <label class="lbl" for="nombrePaciente">Nombre Completo del Paciente</label>
+              <input type="text" id="nombrePaciente" placeholder="Nombre(s) y apellidos (o Desconocido)">
+            </div>
+            <div class="field">
+              <label class="lbl" for="edad">Edad</label>
+              <input type="text" id="edad" placeholder="Ej. 35 años / 8 meses">
+            </div>
+            <div class="field">
+              <label class="lbl" for="sexo">Sexo</label>
+              <select id="sexo">
+                <option value="">Seleccionar...</option>
+                <option value="MASCULINO">MASCULINO</option>
+                <option value="FEMENINO">FEMENINO</option>
+                <option value="SE IGNORA">SE IGNORA</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="telefonoPaciente">Teléfono del Paciente / Familiar</label>
+              <input type="tel" id="telefonoPaciente" placeholder="10 dígitos">
+            </div>
+            <div class="field full">
+              <label class="lbl" for="feRopa">Fe de Ropa</label>
+              <input type="text" id="feRopa" placeholder="Descripción de vestimenta y pertenencias relevantes">
+            </div>
+          </div>
+
+          <div class="sub-hdr">Derechohabiente</div>
+          <div class="chip-group">
+            <label class="chip-label"><input type="radio" name="derechohabiente" value="IMSS"> IMSS</label>
+            <label class="chip-label"><input type="radio" name="derechohabiente" value="ISSSTE"> ISSSTE</label>
+            <label class="chip-label"><input type="radio" name="derechohabiente" value="NINGUNA"> NINGUNA</label>
+            <label class="chip-label"><input type="radio" name="derechohabiente" value="SE IGNORA"> SE IGNORA</label>
+            <label class="chip-label"><input type="radio" name="derechohabiente" value="OTRO"> OTRO</label>
+          </div>
+          <div class="field" style="margin-top: 8px;">
+            <label class="lbl" for="derechohabienteOtro">Otro (Especifique)</label>
+            <input type="text" id="derechohabienteOtro" placeholder="Ej. IMSS-Bienestar, PEMEX, SEDENA, Seguro privado">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section class="accordion" id="sec3">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec3')">
+          <div class="acc-header-left">
+            <span class="acc-num">3</span>
+            <div>
+              <div class="acc-title">Mecanismo de Lesión, Lugar y Antecedentes</div>
+              <span class="acc-sub">Catálogo oficial de lesiones, lugar del evento, clínica y aliento etílico</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="sub-hdr">Mecanismos de Lesión (Selección múltiple)</div>
+          <div class="chip-group" id="grupoMecanismos"></div>
+          <div class="field" style="margin-top: 8px;">
+            <label class="lbl" for="mecanismoOtroDetalle">Especificar Otro Mecanismo</label>
+            <input type="text" id="mecanismoOtroDetalle" placeholder="Detalle si marcó OTRO">
+          </div>
+
+          <div class="sub-hdr">Lugar del Evento</div>
+          <div class="chip-group" id="grupoLugares"></div>
+          <div class="field" style="margin-top: 8px;">
+            <label class="lbl" for="lugarEventoOtroDetalle">Especificar Otro Lugar</label>
+            <input type="text" id="lugarEventoOtroDetalle" placeholder="Detalle si marcó OTRO">
+          </div>
+
+          <div class="sub-hdr">Antecedentes Clínicos</div>
+          <div class="chip-group" id="grupoAntecedentes"></div>
+          <div class="field" style="margin-top: 8px;">
+            <label class="lbl" for="antecedentesOtroDetalle">Especificar Otros Antecedentes / Alergias</label>
+            <input type="text" id="antecedentesOtroDetalle" placeholder="Ej. Asma, epilepsia, alergias a medicamentos">
+          </div>
+
+          <div class="sub-hdr">Aliento Etílico</div>
+          <div class="chip-group">
+            <label class="chip-label"><input type="radio" name="alientoEtilico" value="SÍ"> SÍ</label>
+            <label class="chip-label"><input type="radio" name="alientoEtilico" value="NO"> NO</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section class="accordion" id="sec4">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec4')">
+          <div class="acc-header-left">
+            <span class="acc-num">4</span>
+            <div>
+              <div class="acc-title">Signos Vitales, Glasgow y Prioridad</div>
+              <span class="acc-sub">Múltiples tomas con cálculo automático de Glasgow y Triage</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <div id="contenedorSignos"></div>
+          <button type="button" class="btn-add" onclick="agregarTomaSignos()">+ Agregar otra toma de Signos Vitales</button>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5 -->
+      <section class="accordion" id="sec5">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec5')">
+          <div class="acc-header-left">
+            <span class="acc-num">5</span>
+            <div>
+              <div class="acc-title">Parto y Escala de APGAR (Opcional)</div>
+              <span class="acc-sub">Activar únicamente en atención obstétrica / recién nacido</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <label class="toggle-box">
+            <span>¿Aplica atención de Parto / Recién Nacido?</span>
+            <input type="checkbox" id="aplicaParto" onchange="toggleSeccionParto()">
+          </label>
+
+          <div id="camposParto" style="display: none;">
+            <div class="grid-2">
+              <div class="field">
+                <label class="lbl">Producto</label>
+                <div class="chip-group">
+                  <label class="chip-label"><input type="radio" name="partoProducto" value="VIVO"> 1. VIVO</label>
+                  <label class="chip-label"><input type="radio" name="partoProducto" value="MUERTO"> 2. MUERTO</label>
+                </div>
+              </div>
+              <div class="field">
+                <label class="lbl">Sexo del Producto</label>
+                <div class="chip-group">
+                  <label class="chip-label"><input type="radio" name="partoSexo" value="MASC"> 1. MASC</label>
+                  <label class="chip-label"><input type="radio" name="partoSexo" value="FEM"> 2. FEM</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-hdr">Puntaje APGAR (0 a 10)</div>
+            <div class="grid-3">
+              <div class="field">
+                <label class="lbl" for="apgar1Min">1 Minuto</label>
+                <input type="number" id="apgar1Min" min="0" max="10" placeholder="0 - 10" oninput="actualizarPronosticoApgar()">
+              </div>
+              <div class="field">
+                <label class="lbl" for="apgar5Min">5 Minutos</label>
+                <input type="number" id="apgar5Min" min="0" max="10" placeholder="0 - 10" oninput="actualizarPronosticoApgar()">
+              </div>
+              <div class="field">
+                <label class="lbl" for="apgar10Min">10 Minutos</label>
+                <input type="number" id="apgar10Min" min="0" max="10" placeholder="0 - 10" oninput="actualizarPronosticoApgar()">
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 10px;">
+              <label class="lbl" for="apgarPronostico">Pronóstico APGAR (Automático / Editable)</label>
+              <input type="text" id="apgarPronostico" placeholder="Se calcula al ingresar puntaje APGAR">
+            </div>
+
+            <div class="sub-hdr">Tabla de Referencia APGAR</div>
+            <div style="overflow-x: auto;">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th>Parámetros</th>
+                    <th>0</th>
+                    <th>1</th>
+                    <th>2</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Coloración</strong></td><td>Azul pálido</td><td>Cuerpo rosa, manos y pies azul</td><td>Completamente rosa</td></tr>
+                  <tr><td><strong>Frecuencia cardiaca</strong></td><td>Ausente</td><td>Lento (&lt;100)</td><td>Arriba de 100</td></tr>
+                  <tr><td><strong>Tono muscular</strong></td><td>Flácido</td><td>Algo de flexibilidad en extremidades</td><td>Movimiento activo</td></tr>
+                  <tr><td><strong>Respuesta a estímulos</strong></td><td>Ausente</td><td>Algo de movimiento / llanto</td><td>Llanto vigoroso</td></tr>
+                  <tr><td><strong>Esfuerzo respiratorio</strong></td><td>Ausente</td><td>Lento e irregular</td><td>Bueno, llanto</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6 -->
+      <section class="accordion" id="sec6">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec6')">
+          <div class="acc-header-left">
+            <span class="acc-num">6</span>
+            <div>
+              <div class="acc-title">Evaluación Secundaria, Pupilas y Esquema Corporal</div>
+              <span class="acc-sub">Catálogo de 15 lesiones, pupilas y silueta interactiva para marcar</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="sub-hdr">Lesiones Encontradas (1 a 15)</div>
+          <div class="chip-group" id="grupoLesiones"></div>
+
+          <div class="sub-hdr">Evaluación Visual de Pupilas</div>
+          <div class="pupilas-grid" id="grupoPupilas"></div>
+
+          <div class="sub-hdr">Esquema Corporal Interactivo (Dibuja o marca sobre Frente / Espalda)</div>
+          <div class="canvas-toolbar">
+            <span style="font-size:0.78rem; font-weight:700;">Color:</span>
+            <button type="button" class="color-dot active" style="background:#D32F2F;" onclick="setBodyColor('#D32F2F', this)" title="Rojo"></button>
+            <button type="button" class="color-dot" style="background:#1565C0;" onclick="setBodyColor('#1565C0', this)" title="Azul"></button>
+            <button type="button" class="color-dot" style="background:#111111;" onclick="setBodyColor('#111111', this)" title="Negro"></button>
+            <label style="font-size:0.75rem; font-weight:700; display:flex; align-items:center; gap:4px; margin-left:4px;">
+              Grosor:
+              <select id="bodyLineWidth" style="width:auto; padding:4px 6px; font-size:0.78rem;">
+                <option value="3">Fino</option>
+                <option value="5" selected>Medio</option>
+                <option value="9">Grueso</option>
+              </select>
+            </label>
+            <button type="button" class="btn-tool" onclick="deshacerTrazoCuerpo()">Deshacer</button>
+            <button type="button" class="btn-tool" onclick="limpiarEsquemaCorporal()">Limpiar</button>
+          </div>
+          <div class="body-canvas-wrap">
+            <canvas id="bodyCanvas" width="480" height="320"></canvas>
+          </div>
+          <p style="font-size:0.74rem; color:var(--gris-texto); text-align:center; margin:6px 0 0 0;">
+            Traza círculos, X o números de lesión (1-15) directamente sobre el esquema.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 7 -->
+      <section class="accordion" id="sec7">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec7')">
+          <div class="acc-header-left">
+            <span class="acc-num">7</span>
+            <div>
+              <div class="acc-title">Diagnósticos y Tratamiento</div>
+              <span class="acc-sub">Diagnósticos, vía aérea, farmacológico, T.I.V., RCP e inmovilización</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="sub-hdr">Diagnósticos</div>
+          <div class="grid">
+            <div class="field full">
+              <label class="lbl" for="diagnostico1">1. Diagnóstico Principal</label>
+              <input type="text" id="diagnostico1" placeholder="Diagnóstico presuntivo principal">
+            </div>
+            <div class="field">
+              <label class="lbl" for="diagnostico2">2. Otro Diagnóstico</label>
+              <input type="text" id="diagnostico2" placeholder="Opcional">
+            </div>
+            <div class="field">
+              <label class="lbl" for="diagnostico3">3. Otro Diagnóstico</label>
+              <input type="text" id="diagnostico3" placeholder="Opcional">
+            </div>
+            <div class="field">
+              <label class="lbl" for="diagnostico4">4. Otro Diagnóstico</label>
+              <input type="text" id="diagnostico4" placeholder="Opcional">
+            </div>
+          </div>
+
+          <div class="sub-hdr">Vía Aérea</div>
+          <div class="chip-group" style="margin-bottom: 10px;">
+            <label class="chip-label"><input type="radio" name="viaAereaEstado" value="NINGUNO"> NINGUNO</label>
+            <label class="chip-label"><input type="radio" name="viaAereaEstado" value="SE IGNORA"> SE IGNORA</label>
+            <label class="chip-label"><input type="radio" name="viaAereaEstado" value="APLICADO"> APLICADO</label>
+          </div>
+          <div class="chip-group" id="grupoViaAerea"></div>
+          <div class="field" style="margin-top: 8px;">
+            <label class="lbl" for="viaAereaDetalles">Detalles / Litros por minuto / Especificar Otro</label>
+            <input type="text" id="viaAereaDetalles" placeholder="Ej. P.N. 4 Lt/Min, M.F.S. 10 L/Min, Cánula #4">
+          </div>
+
+          <div class="sub-hdr">Tratamiento Farmacológico</div>
+          <div id="contenedorFarmacos"></div>
+          <button type="button" class="btn-add" onclick="agregarFilaFarmaco()">+ Agregar Fármaco</button>
+
+          <div class="sub-hdr">T.I.V. (Terapia Intravenosa / Soluciones)</div>
+          <div id="contenedorTiv"></div>
+          <button type="button" class="btn-add" onclick="agregarFilaTiv()">+ Agregar Solución T.I.V.</button>
+
+          <div class="sub-hdr">Cardiovascular / RCP</div>
+          <div class="grid">
+            <div class="field">
+              <label class="lbl" for="desfibrilacionJouls">Desfibrilación (Jouls)</label>
+              <input type="text" id="desfibrilacionJouls" placeholder="Ej. 200 J">
+            </div>
+            <div class="field">
+              <label class="lbl" for="cardioversionJouls">Cardioversión (Jouls)</label>
+              <input type="text" id="cardioversionJouls" placeholder="Ej. 100 J">
+            </div>
+            <div class="field">
+              <label class="lbl">RCP</label>
+              <div class="chip-group">
+                <label class="chip-label"><input type="radio" name="rcp" value="SÍ"> SÍ</label>
+                <label class="chip-label"><input type="radio" name="rcp" value="NO"> NO</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="rcpInicio">RCP Tiempo Inicio</label>
+              <div class="input-action">
+                <input type="time" id="rcpInicio">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('rcpInicio')">Ahora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="rcpTermino">RCP Tiempo Término</label>
+              <div class="input-action">
+                <input type="time" id="rcpTermino">
+                <button type="button" class="btn-now" onclick="ponerHoraActual('rcpTermino')">Ahora</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-hdr">Inmovilización</div>
+          <div class="chip-group" id="grupoInmovilizacion"></div>
+          <div class="field" style="margin-top: 8px;">
+            <label class="lbl" for="inmovilizacionMaterial">Material Utilizado</label>
+            <input type="text" id="inmovilizacionMaterial" placeholder="Ej. Collarín rígido, tabla larga, férulas, araña">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 8 -->
+      <section class="accordion" id="sec8">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec8')">
+          <div class="acc-header-left">
+            <span class="acc-num">8</span>
+            <div>
+              <div class="acc-title">Condición de Traslado, Hospital y Observaciones</div>
+              <span class="acc-sub">Resolución del servicio, hospital destino/puente, rechazo y notas</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="sub-hdr">Condición de Traslado</div>
+          <div class="chip-group" id="grupoCondicionTraslado"></div>
+
+          <div class="sub-hdr">Hospital al que se Refiere</div>
+          <div class="grid">
+            <div class="field">
+              <label class="lbl" for="hospitalDefinitivo">Hospital Definitivo</label>
+              <input type="text" id="hospitalDefinitivo" placeholder="Nombre del hospital definitivo">
+            </div>
+            <div class="field">
+              <label class="lbl" for="hospitalPuente">Hospital Puente</label>
+              <input type="text" id="hospitalPuente" placeholder="Si aplica puente">
+            </div>
+            <div class="field">
+              <label class="lbl" for="medicoRecibeTraslado">Médico que Recibe</label>
+              <input type="text" id="medicoRecibeTraslado" placeholder="Nombre del médico receptor">
+            </div>
+            <div class="field">
+              <label class="lbl" for="areaRecibeTraslado">Área que Recibe</label>
+              <input type="text" id="areaRecibeTraslado" placeholder="Ej. Urgencias, Choque, Toco">
+            </div>
+          </div>
+
+          <div class="sub-hdr">Motivo del Puente</div>
+          <div class="chip-group">
+            <label class="chip-label"><input type="checkbox" name="motivoPuente" value="RX"> RX</label>
+            <label class="chip-label"><input type="checkbox" name="motivoPuente" value="TAC"> TAC</label>
+            <label class="chip-label"><input type="checkbox" name="motivoPuente" value="ESTABILIZADO"> ESTABILIZADO</label>
+            <label class="chip-label"><input type="checkbox" name="motivoPuente" value="OTRO"> OTRO</label>
+          </div>
+          <div class="field" style="margin-top: 8px;">
+            <label class="lbl" for="motivoPuenteOtro">Otro Motivo de Puente</label>
+            <input type="text" id="motivoPuenteOtro" placeholder="Especificar si marcó OTRO">
+          </div>
+
+          <div class="sub-hdr">En Caso de Rechazo</div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="lbl" for="hospitalRechaza">Hospital que Rechaza</label>
+              <input type="text" id="hospitalRechaza" placeholder="Nombre del hospital">
+            </div>
+            <div class="field">
+              <label class="lbl" for="motivoRechazo">Motivo de Rechazo</label>
+              <input type="text" id="motivoRechazo" placeholder="Ej. Saturación, sin especialista">
+            </div>
+          </div>
+
+          <div class="sub-hdr">Observaciones Generales</div>
+          <div class="field">
+            <textarea id="observaciones" rows="4" placeholder="Anota cualquier detalle clínico, legal, de pertenencias o de escena relevante..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 9 -->
+      <section class="accordion" id="sec9">
+        <button type="button" class="acc-header" onclick="toggleAcc('sec9')">
+          <div class="acc-header-left">
+            <span class="acc-num">9</span>
+            <div>
+              <div class="acc-title">Firmas Digitales y Aviso de Privacidad</div>
+              <span class="acc-sub">4 recuadros de firma oficial (Médico, Receptor, Usuario y Trabajo Social)</span>
+            </div>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="grid-2">
+            <!-- FIRMA 1 -->
+            <div class="sig-card">
+              <div class="sig-title">1. Médico Responsable de la Atención</div>
+              <input type="text" id="nombreMedicoResponsable" placeholder="Nombre completo">
+              <div class="sig-canvas-wrap">
+                <canvas id="sigCanvas1" class="sig-canvas" width="380" height="145"></canvas>
+              </div>
+              <div class="sig-actions">
+                <span>Firma dentro del recuadro</span>
+                <button type="button" class="btn-tool" onclick="limpiarFirma('sigCanvas1')">Limpiar</button>
+              </div>
+            </div>
+
+            <!-- FIRMA 2 -->
+            <div class="sig-card">
+              <div class="sig-title">2. Médico que Recibe</div>
+              <input type="text" id="nombreMedicoRecibe" placeholder="Nombre completo">
+              <div class="sig-canvas-wrap">
+                <canvas id="sigCanvas2" class="sig-canvas" width="380" height="145"></canvas>
+              </div>
+              <div class="sig-actions">
+                <span>Firma dentro del recuadro</span>
+                <button type="button" class="btn-tool" onclick="limpiarFirma('sigCanvas2')">Limpiar</button>
+              </div>
+            </div>
+
+            <!-- FIRMA 3 -->
+            <div class="sig-card">
+              <div class="sig-title">3. Usuario y/o Familiar</div>
+              <input type="text" id="nombreUsuarioFamiliar" placeholder="Nombre completo">
+              <div class="sig-canvas-wrap">
+                <canvas id="sigCanvas3" class="sig-canvas" width="380" height="145"></canvas>
+              </div>
+              <div class="sig-actions">
+                <span>Firma dentro del recuadro</span>
+                <button type="button" class="btn-tool" onclick="limpiarFirma('sigCanvas3')">Limpiar</button>
+              </div>
+            </div>
+
+            <!-- FIRMA 4 -->
+            <div class="sig-card">
+              <div class="sig-title">4. Trabajo Social (Entrega de Pertenencias)</div>
+              <input type="text" id="nombreTrabajoSocial" placeholder="Nombre completo">
+              <div class="sig-canvas-wrap">
+                <canvas id="sigCanvas4" class="sig-canvas" width="380" height="145"></canvas>
+              </div>
+              <div class="sig-actions">
+                <span>Firma dentro del recuadro</span>
+                <button type="button" class="btn-tool" onclick="limpiarFirma('sigCanvas4')">Limpiar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-box">
+            <strong>Aviso de Privacidad:</strong> Los datos personales recabados serán protegidos, incorporados y tratados en el Sistema de Datos de Protección Civil de la Alcaldía Iztapalapa (artículo 9, fracción XLVII de la Ley Orgánica de la Administración Pública de la CDMX y artículo 124, fracción XVI del Reglamento Interior de la Administración Pública de la CDMX). El área responsable es la Dirección de Protección Civil de Iztapalapa (Aldama No. 63, esq. Ayuntamiento, Col. Barrio San Lucas, C.P. 09000, CDMX). El texto íntegro institucional se incluirá automáticamente en el PDF generado.
+          </div>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <!-- ===== BARRA FIJA INFERIOR ===== -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <button type="button" class="btn-submit" id="btnGuardar" onclick="enviarFRAP()">
+        Guardar FRAP y Generar PDF Oficial
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DE CARGA ===== -->
+  <div class="overlay" id="loadingOverlay">
+    <div class="modal-card">
+      <div class="spinner"></div>
+      <h3 style="margin:0 0 6px 0; color:var(--guinda);">Guardando FRAP y generando PDF...</h3>
+      <p style="margin:0; font-size:0.85rem; color:var(--gris-texto);">
+        Registrando datos en Google Sheets, incrustando esquema corporal y firmas en el formato oficial.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DE ÉXITO ===== -->
+  <div class="overlay" id="resultOverlay">
+    <div class="modal-card">
+      <div style="font-size: 2.4rem; line-height: 1; color: var(--verde);">&#10004;</div>
+      <h3 style="margin:8px 0 4px 0; color:var(--guinda);">¡FRAP Registrado con Éxito!</h3>
+      <p style="margin:0; font-size:0.84rem; color:var(--gris-texto);">Folio oficial asignado automáticamente:</p>
+      <div class="folio-pill" id="resFolio">FRAP-IZT-2026-0001</div>
+      <p style="margin:0; font-size:0.76rem; color:var(--gris-texto);" id="resNombreArchivo"></p>
+
+      <div class="result-actions">
+        <a id="btnVerPdf" class="btn-res primary" href="#" target="_blank" rel="noopener">Ver PDF</a>
+        <a id="btnDescargarPdf" class="btn-res gold" href="#" target="_blank" rel="noopener">Descargar PDF</a>
+        <button type="button" class="btn-res wa" onclick="compartirResultado()">Compartir</button>
+        <button type="button" class="btn-res outline" onclick="copiarEnlacePdf()">Copiar Enlace</button>
+        <button type="button" class="btn-res outline full" onclick="iniciarNuevoFRAP()">Capturar Nuevo FRAP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // URL de tu aplicación web en Google Apps Script
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzrWjNzzLX7iDszLfKj3F1mB3vI5Y2yBVkhz71jnvNt220ybpXYu-GwTQQ5vq5_QS_V/exec";
+
+    const MECANISMOS = [
+      'ACC VEHICULAR', 'ATROPELLADO', 'H. POR ARMA BLANCA', 'H. POR ARMA DE FUEGO',
+      'CAÍDA', 'QUEMADURA', 'INTOXICACIÓN', 'MORDEDURA O PICADURA', 'APLASTAMIENTO',
+      'GOLPES POR TERCEROS', 'GOLPES POR OTRA CAUSA', 'INMERSIÓN', 'AHORCAMIENTO',
+      'INTENTO SUICIDA', 'VIOLENCIA SEXUAL DENUNCIADA', 'ESFUERZO FÍSICO',
+      'TRABAJO DE PARTO', 'TRABAJO DE PARTO PREMATURO', 'PARTO FORTUITO',
+      'ABORTO', 'ABANDONO', 'PADECIMIENTO MÉDICO', 'OTRO'
+    ];
+
+    const LUGARES = [
+      'DOMICILIO', 'TRABAJO', 'VÍA PÚBLICA', 'LUGAR DE RECREACIÓN', 'ESCUELA',
+      'ÁREA COMERCIAL', 'HOTEL', 'M.P. O ALCALDÍA', 'RECLUSORIO', 'OTRO'
+    ];
+
+    const ANTECEDENTES = [
+      'DIABETES', 'HIPERTENSIÓN', 'CARDIOPATÍA', 'NEFROPATÍA',
+      'SECUELAS NEUROLÓGICAS', 'CIRUGÍA RECIENTE', 'ALCOHOLISMO', 'EMBARAZO', 'OTRO'
+    ];
+
+    const LESIONES_CAT = [
+      '1. DEFORMIDADES (D)', '2. CONTUSIONES (CO)', '3. ABRASIONES (A)',
+      '4. PENETRACIONES (P)', '5. MOVIMIENTO PARADÓJICO (MP)', '6. CREPITACIÓN (C)',
+      '7. HERIDAS (H)', '8. FRACTURAS (F)', '9. ENFISEMA SUBCUTÁNEO (ES)',
+      '10. QUEMADURAS (Q)', '11. LACERACIONES (L)', '12. EDEMA (E)',
+      '13. ALTERACIÓN DE SENSIBILIDAD (AS)', '14. ALTERACIÓN DE MOVILIDAD (AM)',
+      '15. DOLOR (DO)'
+    ];
+
+    const PUPILAS_CAT = [
+      { id: 'Puntiformes / Miosis', label: 'Puntiformes (Miosis)', r1: 3, r2: 3 },
+      { id: 'Normales / Isocóricas', label: 'Normales (Isocóricas)', r1: 6.5, r2: 6.5 },
+      { id: 'Dilatadas / Midriasis', label: 'Dilatadas (Midriasis)', r1: 10.5, r2: 10.5 },
+      { id: 'Anisocoria (Der. Dilatada / Izq. Normal)', label: 'Anisocoria (Der.+)', r1: 10.5, r2: 4 },
+      { id: 'Anisocoria (Der. Normal / Izq. Dilatada)', label: 'Anisocoria (Izq.+)', r1: 4, r2: 10.5 }
+    ];
+
+    const VIA_AEREA_CAT = [
+      'MANUAL', 'OROFARINGEA', 'ENDOTRAQUEAL', 'NASO FARINGEA', 'VENTILADOR',
+      'ASPIRACIÓN', 'P.N. Lt./Min', 'M.F.S. L/Min.', 'B.V.M. L/Min.', 'OTRO'
+    ];
+
+    const INMOV_CAT = [
+      'COL. CERV. (COLLARÍN)', 'COLUMNA TORÁXICA', 'COLUMNA LUMBAR',
+      'EXTREMIDADES', 'TOTAL', 'OTRO'
+    ];
+
+    const COND_TRASLADO = [
+      'FALSA ALARMA', 'OTRA AMBULANCIA ATIENDE', 'CADÁVER EN EL LUGAR',
+      'NO AMERITA', 'SE NIEGA A LA ATENCIÓN', 'SE NIEGA AL TRASLADO',
+      'TRASLADO A HOSPITAL', 'EN CASO DE RECHAZO'
+    ];
+
+    let contadorSignos = 0;
+    let contadorFarmacos = 0;
+    let contadorTiv = 0;
+    let ultimoResultadoPdf = null;
+
+    let bodyColor = '#D32F2F';
+    let bodyDrawing = false;
+    let bodyStrokes = [];
+    let bodyCurrentStroke = null;
+
+    const sigEstado = {};
+
+    document.addEventListener('DOMContentLoaded', function () {
+      construirChips('grupoMecanismos', 'mecanismosLesion', MECANISMOS, 'checkbox');
+      construirChips('grupoLugares', 'lugarEvento', LUGARES, 'checkbox');
+      construirChips('grupoAntecedentes', 'antecedentesClinicos', ANTECEDENTES, 'checkbox');
+      construirChips('grupoLesiones', 'lesiones', LESIONES_CAT, 'checkbox');
+      construirChips('grupoViaAerea', 'viaAereaProcedimientos', VIA_AEREA_CAT, 'checkbox');
+      construirChips('grupoInmovilizacion', 'inmovilizacion', INMOV_CAT, 'checkbox');
+      construirChips('grupoCondicionTraslado', 'condicionTraslado', COND_TRASLADO, 'radio');
+      construirPupilas();
+
+      agregarTomaSignos();
+      agregarFilaFarmaco();
+      agregarFilaTiv();
+
+      inicializarBodyCanvas();
+      ['sigCanvas1', 'sigCanvas2', 'sigCanvas3', 'sigCanvas4'].forEach(inicializarFirmaCanvas);
+
+      const hoy = new Date();
+      const yyyy = hoy.getFullYear();
+      const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+      const dd = String(hoy.getDate()).padStart(2, '0');
+      document.getElementById('fecha').value = `${yyyy}-${mm}-${dd}`;
+    });
+
+    // Registro de Service Worker para PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js')
+          .then(function (reg) { console.log('Service Worker registrado con éxito:', reg.scope); })
+          .catch(function (err) { console.error('Fallo al registrar Service Worker:', err); });
+      });
+    }
+
+    function toggleAcc(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function toggleTodosAcordeones(abrir) {
+      document.querySelectorAll('.accordion').forEach(function (el) {
+        el.classList.toggle('open', abrir);
+      });
+    }
+
+    function construirChips(containerId, inputName, items, type) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = items.map(function (item) {
+        return `<label class="chip-label"><input type="${type}" name="${inputName}" value="${escaparHtml(item)}"> ${escaparHtml(item)}</label>`;
+      }).join('');
+    }
+
+    function construirPupilas() {
+      const wrap = document.getElementById('grupoPupilas');
+      wrap.innerHTML = PUPILAS_CAT.map(function (p) {
+        return `
+          <label class="pupila-card">
+            <input type="radio" name="pupilas" value="${escaparHtml(p.id)}">
+            <div class="eyes-pair">
+              <svg class="eye-svg" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15" fill="#FFF" stroke="#333" stroke-width="2"/>
+                <circle cx="18" cy="18" r="${p.r1}" fill="#111"/>
+              </svg>
+              <svg class="eye-svg" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15" fill="#FFF" stroke="#333" stroke-width="2"/>
+                <circle cx="18" cy="18" r="${p.r2}" fill="#111"/>
+              </svg>
+            </div>
+            <div class="pupila-name">${escaparHtml(p.label)}</div>
+          </label>`;
+      }).join('');
+    }
+
+    function obtenerHoraHHMM() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function ponerHoraActual(inputId) {
+      const el = document.getElementById(inputId);
+      if (el) {
+        el.value = obtenerHoraHHMM();
+        mostrarToast('Hora registrada: ' + el.value);
+      }
+    }
+
+    function capturarGPS() {
+      if (!navigator.geolocation) {
+        mostrarToast('Este dispositivo no soporta geolocalización.');
+        return;
+      }
+      mostrarToast('Obteniendo ubicación GPS...');
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          document.getElementById('coordenadasGps').value = `${lat}, ${lng}`;
+          mostrarToast('GPS capturado correctamente.');
+        },
+        function (err) {
+          mostrarToast('No se pudo obtener GPS. Verifica los permisos de ubicación.');
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    }
+
+    function mostrarToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(function () { t.style.display = 'none'; }, 2800);
+    }
+
+    function escaparHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function agregarTomaSignos() {
+      contadorSignos++;
+      const idx = contadorSignos;
+      const cont = document.getElementById('contenedorSignos');
+      const div = document.createElement('div');
+      div.className = 'dyn-card signo-row';
+      div.id = 'signoCard_' + idx;
+      div.innerHTML = `
+        <div class="dyn-card-top">
+          <span class="dyn-card-title">Toma de Signos Vitales #${idx}</span>
+          ${idx > 1 ? `<button type="button" class="btn-del" onclick="eliminarElemento('signoCard_${idx}')">Quitar</button>` : ''}
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label class="lbl">Hora</label>
+            <div class="input-action">
+              <input type="time" class="sv-hora" id="svHora_${idx}">
+              <button type="button" class="btn-now" onclick="ponerHoraActual('svHora_${idx}')">Ahora</button>
+            </div>
+          </div>
+          <div class="field"><label class="lbl">Presión Arterial (P.A.)</label><input type="text" class="sv-pa" placeholder="Ej. 120/80"></div>
+          <div class="field"><label class="lbl">Fcia. Cardiaca (F.C.)</label><input type="text" class="sv-fc" placeholder="lpm"></div>
+          <div class="field"><label class="lbl">Fcia. Respiratoria (F.R.)</label><input type="text" class="sv-fr" placeholder="rpm"></div>
+          <div class="field"><label class="lbl">Temperatura (°C)</label><input type="text" class="sv-temp" placeholder="Ej. 36.5"></div>
+          <div class="field"><label class="lbl">Llenado Capilar</label><input type="text" class="sv-llCapilar" placeholder="Ej. <2 seg"></div>
+          <div class="field"><label class="lbl">Oximetría Pulso (SpO2 %)</label><input type="text" class="sv-spo2" placeholder="Ej. 96%"></div>
+          <div class="field"><label class="lbl">Glucosa Capilar (mg/dL)</label><input type="text" class="sv-glucosa" placeholder="Ej. 110"></div>
+          <div class="field"><label class="lbl">R. Plantar</label><input type="text" class="sv-rPlantar" placeholder="Normal / Babinski"></div>
+          <div class="field"><label class="lbl">R. Fotomotor</label><input type="text" class="sv-rFotomotor" placeholder="Presente / Ausente"></div>
+          <div class="field"><label class="lbl">Otro</label><input type="text" class="sv-otro" placeholder="Opcional"></div>
+        </div>
+
+        <div class="sub-hdr">Escala de Glasgow (Suma Automática)</div>
+        <div class="grid">
+          <div class="field">
+            <label class="lbl">Resp. Ocular (1-4)</label>
+            <select class="sv-gOcular" onchange="calcularGlasgow(${idx})">
+              <option value="">--</option>
+              <option value="4">4 - Espontánea</option>
+              <option value="3">3 - A la voz</option>
+              <option value="2">2 - Al dolor</option>
+              <option value="1">1 - Ninguna</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl">Resp. Verbal (1-5)</label>
+            <select class="sv-gVerbal" onchange="calcularGlasgow(${idx})">
+              <option value="">--</option>
+              <option value="5">5 - Orientada</option>
+              <option value="4">4 - Confusa</option>
+              <option value="3">3 - Inapropiada</option>
+              <option value="2">2 - Incomprensible</option>
+              <option value="1">1 - Ninguna</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl">Resp. Motora (1-6)</label>
+            <select class="sv-gMotora" onchange="calcularGlasgow(${idx})">
+              <option value="">--</option>
+              <option value="6">6 - Obedece órdenes</option>
+              <option value="5">5 - Localiza dolor</option>
+              <option value="4">4 - Retira al dolor</option>
+              <option value="3">3 - Flexión anormal</option>
+              <option value="2">2 - Extensión anormal</option>
+              <option value="1">1 - Ninguna</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl">Total Glasgow</label>
+            <div class="glasgow-badge sv-gTotalDisplay" id="gTotal_${idx}">— / 15</div>
+            <input type="hidden" class="sv-gTotal" id="gTotalVal_${idx}" value="">
+          </div>
+        </div>
+
+        <div class="sub-hdr">Prioridad (Triage)</div>
+        <div class="prio-grid">
+          <label class="prio-opt p-rojo"><input type="radio" name="prio_${idx}" value="ROJO"> ROJO</label>
+          <label class="prio-opt p-amarillo"><input type="radio" name="prio_${idx}" value="AMARILLO"> AMARILLO</label>
+          <label class="prio-opt p-verde"><input type="radio" name="prio_${idx}" value="VERDE"> VERDE</label>
+          <label class="prio-opt p-negro"><input type="radio" name="prio_${idx}" value="NEGRO"> NEGRO</label>
+        </div>
+      `;
+      cont.appendChild(div);
+    }
+
+    function calcularGlasgow(idx) {
+      const card = document.getElementById('signoCard_' + idx);
+      if (!card) return;
+      const o = parseInt(card.querySelector('.sv-gOcular').value, 10) || 0;
+      const v = parseInt(card.querySelector('.sv-gVerbal').value, 10) || 0;
+      const m = parseInt(card.querySelector('.sv-gMotora').value, 10) || 0;
+      const total = o + v + m;
+      const display = document.getElementById('gTotal_' + idx);
+      const hidden = document.getElementById('gTotalVal_' + idx);
+
+      if (total > 0) {
+        display.textContent = total + ' / 15';
+        hidden.value = String(total);
+      } else {
+        display.textContent = '— / 15';
+        hidden.value = '';
+      }
+    }
+
+    function toggleSeccionParto() {
+      const activo = document.getElementById('aplicaParto').checked;
+      document.getElementById('camposParto').style.display = activo ? 'block' : 'none';
+    }
+
+    function actualizarPronosticoApgar() {
+      const v10 = document.getElementById('apgar10Min').value;
+      const v5 = document.getElementById('apgar5Min').value;
+      const v1 = document.getElementById('apgar1Min').value;
+      const refStr = v10 !== '' ? v10 : (v5 !== '' ? v5 : v1);
+      const out = document.getElementById('apgarPronostico');
+
+      if (refStr === '') {
+        out.value = '';
+        return;
+      }
+      const n = parseInt(refStr, 10);
+      if (isNaN(n)) return;
+      if (n >= 8) out.value = '8-10 RECIÉN NACIDO NORMAL';
+      else if (n >= 4) out.value = '4-7 REQUIERE REANIMACIÓN Y VALORACIÓN DE REACCIONES';
+      else out.value = '0-3 REQUIERE REANIMACIÓN INTENSA';
+    }
+
+    function agregarFilaFarmaco() {
+      contadorFarmacos++;
+      const idx = contadorFarmacos;
+      const cont = document.getElementById('contenedorFarmacos');
+      const div = document.createElement('div');
+      div.className = 'dyn-card farmaco-row';
+      div.id = 'farmacoRow_' + idx;
+      div.innerHTML = `
+        <div class="dyn-card-top">
+          <span class="dyn-card-title">Fármaco #${idx}</span>
+          ${idx > 1 ? `<button type="button" class="btn-del" onclick="eliminarElemento('farmacoRow_${idx}')">Quitar</button>` : ''}
+        </div>
+        <div class="grid-3">
+          <div class="field"><label class="lbl">Fármaco</label><input type="text" class="fm-nombre" placeholder="Nombre del medicamento"></div>
+          <div class="field"><label class="lbl">Dosis / Vía</label><input type="text" class="fm-dosis" placeholder="Ej. 1 mg IV"></div>
+          <div class="field">
+            <label class="lbl">Hora</label>
+            <div class="input-action">
+              <input type="time" class="fm-hora" id="fmHora_${idx}">
+              <button type="button" class="btn-now" onclick="ponerHoraActual('fmHora_${idx}')">Ahora</button>
+            </div>
+          </div>
+        </div>
+      `;
+      cont.appendChild(div);
+    }
+
+    function agregarFilaTiv() {
+      contadorTiv++;
+      const idx = contadorTiv;
+      const cont = document.getElementById('contenedorTiv');
+      const div = document.createElement('div');
+      div.className = 'dyn-card tiv-row';
+      div.id = 'tivRow_' + idx;
+      div.innerHTML = `
+        <div class="dyn-card-top">
+          <span class="dyn-card-title">Solución T.I.V. #${idx}</span>
+          ${idx > 1 ? `<button type="button" class="btn-del" onclick="eliminarElemento('tivRow_${idx}')">Quitar</button>` : ''}
+        </div>
+        <div class="grid-2">
+          <div class="field"><label class="lbl">Solución</label><input type="text" class="tiv-solucion" placeholder="Ej. Hartmann / Salina 0.9%"></div>
+          <div class="field"><label class="lbl">Dosis / Volumen</label><input type="text" class="tiv-dosis" placeholder="Ej. 500 ml p/4 hrs"></div>
+        </div>
+      `;
+      cont.appendChild(div);
+    }
+
+    function eliminarElemento(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+
+    function inicializarBodyCanvas() {
+      const canvas = document.getElementById('bodyCanvas');
+      redibujarEsquemaCorporal();
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        bodyDrawing = true;
+        const pt = getCoords(e);
+        const width = parseInt(document.getElementById('bodyLineWidth').value, 10) || 5;
+        bodyCurrentStroke = { color: bodyColor, width: width, points: [pt] };
+        bodyStrokes.push(bodyCurrentStroke);
+        redibujarEsquemaCorporal();
+      }
+
+      function moveDraw(e) {
+        if (!bodyDrawing || !bodyCurrentStroke) return;
+        e.preventDefault();
+        bodyCurrentStroke.points.push(getCoords(e));
+        redibujarEsquemaCorporal();
+      }
+
+      function endDraw() {
+        bodyDrawing = false;
+        bodyCurrentStroke = null;
+      }
+
+      canvas.addEventListener('pointerdown', startDraw);
+      canvas.addEventListener('pointermove', moveDraw);
+      window.addEventListener('pointerup', endDraw);
+      canvas.addEventListener('pointercancel', endDraw);
+    }
+
+    function setBodyColor(color, btn) {
+      bodyColor = color;
+      document.querySelectorAll('.color-dot').forEach(function (d) { d.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+    }
+
+    function deshacerTrazoCuerpo() {
+      bodyStrokes.pop();
+      redibujarEsquemaCorporal();
+    }
+
+    function limpiarEsquemaCorporal() {
+      bodyStrokes = [];
+      redibujarEsquemaCorporal();
+    }
+
+    function redibujarEsquemaCorporal() {
+      const canvas = document.getElementById('bodyCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.save();
+      ctx.strokeStyle = '#E0D6C8';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(240, 12);
+      ctx.lineTo(240, 308);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#691C32';
+      ctx.font = 'bold 12px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('FRENTE (ANTERIOR)', 120, 20);
+      ctx.fillText('ESPALDA (POSTERIOR)', 360, 20);
+
+      ctx.fillStyle = '#888888';
+      ctx.font = 'bold 10px Arial';
+      ctx.fillText('DER', 42, 165);
+      ctx.fillText('IZQ', 198, 165);
+      ctx.fillText('IZQ', 282, 165);
+      ctx.fillText('DER', 438, 165);
+
+      dibujarSiluetaHumana(ctx, 120, true);
+      dibujarSiluetaHumana(ctx, 360, false);
+
+      bodyStrokes.forEach(function (st) {
+        if (!st.points.length) return;
+        ctx.save();
+        ctx.strokeStyle = st.color;
+        ctx.fillStyle = st.color;
+        ctx.lineWidth = st.width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (st.points.length === 1) {
+          ctx.beginPath();
+          ctx.arc(st.points[0].x, st.points[0].y, st.width / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(st.points[0].x, st.points[0].y);
+          for (let i = 1; i < st.points.length; i++) {
+            ctx.lineTo(st.points[i].x, st.points[i].y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+
+    function dibujarSiluetaHumana(ctx, cx, esFrente) {
+      ctx.save();
+      ctx.fillStyle = '#F2F3F5';
+      ctx.strokeStyle = '#333333';
+      ctx.lineWidth = 1.6;
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.ellipse(cx, 52, 16, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - 7, 71);
+      ctx.lineTo(cx - 9, 82);
+      ctx.quadraticCurveTo(cx - 28, 84, cx - 35, 93);
+      ctx.lineTo(cx - 52, 145);
+      ctx.lineTo(cx - 60, 182);
+      ctx.quadraticCurveTo(cx - 62, 192, cx - 54, 193);
+      ctx.lineTo(cx - 46, 182);
+      ctx.lineTo(cx - 38, 148);
+      ctx.lineTo(cx - 29, 114);
+      ctx.lineTo(cx - 25, 148);
+      ctx.quadraticCurveTo(cx - 29, 168, cx - 27, 190);
+      ctx.lineTo(cx - 23, 248);
+      ctx.lineTo(cx - 21, 294);
+      ctx.quadraticCurveTo(cx - 28, 303, cx - 15, 304);
+      ctx.lineTo(cx - 7, 296);
+      ctx.lineTo(cx - 7, 245);
+      ctx.lineTo(cx - 3, 186);
+      ctx.lineTo(cx + 3, 186);
+      ctx.lineTo(cx + 7, 245);
+      ctx.lineTo(cx + 7, 296);
+      ctx.lineTo(cx + 15, 304);
+      ctx.quadraticCurveTo(cx + 28, 303, cx + 21, 294);
+      ctx.lineTo(cx + 23, 248);
+      ctx.lineTo(cx + 27, 190);
+      ctx.quadraticCurveTo(cx + 29, 168, cx + 25, 148);
+      ctx.lineTo(cx + 29, 114);
+      ctx.lineTo(cx + 38, 148);
+      ctx.lineTo(cx + 46, 182);
+      ctx.lineTo(cx + 54, 193);
+      ctx.quadraticCurveTo(cx + 62, 192, cx + 60, 182);
+      ctx.lineTo(cx + 52, 145);
+      ctx.lineTo(cx + 35, 93);
+      ctx.quadraticCurveTo(cx + 28, 84, cx + 9, 82);
+      ctx.lineTo(cx + 7, 71);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = '#999999';
+      ctx.lineWidth = 0.9;
+      if (esFrente) {
+        ctx.beginPath();
+        ctx.moveTo(cx - 18, 114);
+        ctx.quadraticCurveTo(cx - 10, 120, cx - 2, 115);
+        ctx.moveTo(cx + 18, 114);
+        ctx.quadraticCurveTo(cx + 10, 120, cx + 2, 115);
+        ctx.moveTo(cx, 116);
+        ctx.lineTo(cx, 152);
+        ctx.moveTo(cx - 1.5, 156);
+        ctx.lineTo(cx + 1.5, 156);
+        ctx.moveTo(cx - 19, 240);
+        ctx.lineTo(cx - 10, 240);
+        ctx.moveTo(cx + 10, 240);
+        ctx.lineTo(cx + 19, 240);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(cx, 84);
+        ctx.lineTo(cx, 162);
+        ctx.moveTo(cx - 18, 102);
+        ctx.lineTo(cx - 8, 122);
+        ctx.moveTo(cx + 18, 102);
+        ctx.lineTo(cx + 8, 122);
+        ctx.moveTo(cx - 22, 178);
+        ctx.quadraticCurveTo(cx - 11, 185, cx, 178);
+        ctx.quadraticCurveTo(cx + 11, 185, cx + 22, 178);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function inicializarFirmaCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      sigEstado[canvasId] = { drawing: false, hasStrokes: false };
+
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (canvas.width / rect.width),
+          y: (e.clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      canvas.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        sigEstado[canvasId].drawing = true;
+        sigEstado[canvasId].hasStrokes = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+
+      canvas.addEventListener('pointermove', function (e) {
+        if (!sigEstado[canvasId].drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+
+      function stop() {
+        sigEstado[canvasId].drawing = false;
+      }
+
+      window.addEventListener('pointerup', stop);
+      canvas.addEventListener('pointercancel', stop);
+    }
+
+    function limpiarFirma(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      sigEstado[canvasId].hasStrokes = false;
+    }
+
+    function obtenerFirmaDataUrl(canvasId) {
+      if (!sigEstado[canvasId] || !sigEstado[canvasId].hasStrokes) return '';
+      return document.getElementById(canvasId).toDataURL('image/png');
+    }
+
+    function getVal(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    function getRadio(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : '';
+    }
+
+    function getCheckedList(name) {
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`))
+        .map(function (el) { return el.value; });
+    }
+
+    function construirPayloadFRAP() {
+      const signosVitales = [];
+      let ultimaPrioridad = '';
+      let ultimoGlasgow = '';
+
+      document.querySelectorAll('.signo-row').forEach(function (card) {
+        const prioEl = card.querySelector('input[type="radio"]:checked');
+        const prio = prioEl ? prioEl.value : '';
+        const gTot = card.querySelector('.sv-gTotal').value;
+        if (prio) ultimaPrioridad = prio;
+        if (gTot) ultimoGlasgow = gTot;
+
+        signosVitales.push({
+          hora: card.querySelector('.sv-hora').value,
+          pa: card.querySelector('.sv-pa').value.trim(),
+          fc: card.querySelector('.sv-fc').value.trim(),
+          fr: card.querySelector('.sv-fr').value.trim(),
+          temp: card.querySelector('.sv-temp').value.trim(),
+          llCapilar: card.querySelector('.sv-llCapilar').value.trim(),
+          spo2: card.querySelector('.sv-spo2').value.trim(),
+          glucosa: card.querySelector('.sv-glucosa').value.trim(),
+          rPlantar: card.querySelector('.sv-rPlantar').value.trim(),
+          rFotomotor: card.querySelector('.sv-rFotomotor').value.trim(),
+          otro: card.querySelector('.sv-otro').value.trim(),
+          glasgowOcular: card.querySelector('.sv-gOcular').value,
+          glasgowVerbal: card.querySelector('.sv-gVerbal').value,
+          glasgowMotora: card.querySelector('.sv-gMotora').value,
+          glasgowTotal: gTot,
+          prioridad: prio
+        });
+      });
+
+      const farmacos = [];
+      document.querySelectorAll('.farmaco-row').forEach(function (row) {
+        const f = row.querySelector('.fm-nombre').value.trim();
+        const d = row.querySelector('.fm-dosis').value.trim();
+        const h = row.querySelector('.fm-hora').value;
+        if (f || d || h) farmacos.push({ farmaco: f, dosis: d, hora: h });
+      });
+
+      const tiv = [];
+      document.querySelectorAll('.tiv-row').forEach(function (row) {
+        const s = row.querySelector('.tiv-solucion').value.trim();
+        const d = row.querySelector('.tiv-dosis').value.trim();
+        if (s || d) tiv.push({ solucion: s, dosis: d });
+      });
+
+      const aplicaParto = document.getElementById('aplicaParto').checked;
+
+      return {
+        fecha: getVal('fecha'),
+        noUnidad: getVal('noUnidad'),
+        codigoRegulacion: getVal('codigoRegulacion'),
+        medico: getVal('medico'),
+        tum: getVal('tum'),
+        operador: getVal('operador'),
+        otroTripulacion: getVal('otroTripulacion'),
+
+        hrOcurrencia: getVal('hrOcurrencia'),
+        hrDespacho: getVal('hrDespacho'),
+        hrLlegadaLugar: getVal('hrLlegadaLugar'),
+        hrContacto: getVal('hrContacto'),
+        hrSolicitudCrum: getVal('hrSolicitudCrum'),
+        hrAsignacionCrum: getVal('hrAsignacionCrum'),
+        hrSalidaLugar: getVal('hrSalidaLugar'),
+        cronoHospital: getVal('cronoHospital'),
+        cronoPuente: document.getElementById('cronoPuente').checked,
+        hrArriboHospital: getVal('hrArriboHospital'),
+        hrSalidaHospital: getVal('hrSalidaHospital'),
+
+        coordenadasGps: getVal('coordenadasGps'),
+        calleNo: getVal('calleNo'),
+        colonia: getVal('colonia'),
+        alcaldia: getVal('alcaldia'),
+        referencia: getVal('referencia'),
+        tomaConocimiento: getVal('tomaConocimiento'),
+        nombrePaciente: getVal('nombrePaciente'),
+        edad: getVal('edad'),
+        sexo: getVal('sexo'),
+        telefonoPaciente: getVal('telefonoPaciente'),
+        feRopa: getVal('feRopa'),
+        derechohabiente: getRadio('derechohabiente'),
+        derechohabienteOtro: getVal('derechohabienteOtro'),
+
+        mecanismosLesion: getCheckedList('mecanismosLesion'),
+        mecanismoOtroDetalle: getVal('mecanismoOtroDetalle'),
+        lugarEvento: getCheckedList('lugarEvento'),
+        lugarEventoOtroDetalle: getVal('lugarEventoOtroDetalle'),
+        antecedentesClinicos: getCheckedList('antecedentesClinicos'),
+        antecedentesOtroDetalle: getVal('antecedentesOtroDetalle'),
+        alientoEtilico: getRadio('alientoEtilico'),
+
+        signosVitales: signosVitales,
+        prioridadGeneral: ultimaPrioridad,
+        glasgowTotalGeneral: ultimoGlasgow,
+
+        aplicaParto: aplicaParto,
+        partoProducto: aplicaParto ? getRadio('partoProducto') : '',
+        partoSexo: aplicaParto ? getRadio('partoSexo') : '',
+        apgar1Min: aplicaParto ? getVal('apgar1Min') : '',
+        apgar5Min: aplicaParto ? getVal('apgar5Min') : '',
+        apgar10Min: aplicaParto ? getVal('apgar10Min') : '',
+        apgarPronostico: aplicaParto ? getVal('apgarPronostico') : '',
+
+        lesiones: getCheckedList('lesiones'),
+        pupilas: getRadio('pupilas'),
+        esquemaCorporalMarcado: bodyStrokes.length > 0,
+        esquemaCorporalImg: document.getElementById('bodyCanvas').toDataURL('image/png'),
+
+        diagnostico1: getVal('diagnostico1'),
+        diagnostico2: getVal('diagnostico2'),
+        diagnostico3: getVal('diagnostico3'),
+        diagnostico4: getVal('diagnostico4'),
+
+        viaAereaEstado: getRadio('viaAereaEstado'),
+        viaAereaProcedimientos: getCheckedList('viaAereaProcedimientos'),
+        viaAereaDetalles: getVal('viaAereaDetalles'),
+        farmacos: farmacos,
+        tiv: tiv,
+        desfibrilacionJouls: getVal('desfibrilacionJouls'),
+        cardioversionJouls: getVal('cardioversionJouls'),
+        rcp: getRadio('rcp'),
+        rcpInicio: getVal('rcpInicio'),
+        rcpTermino: getVal('rcpTermino'),
+        inmovilizacion: getCheckedList('inmovilizacion'),
+        inmovilizacionMaterial: getVal('inmovilizacionMaterial'),
+
+        condicionTraslado: getRadio('condicionTraslado'),
+        hospitalDefinitivo: getVal('hospitalDefinitivo'),
+        hospitalPuente: getVal('hospitalPuente'),
+        medicoRecibeTraslado: getVal('medicoRecibeTraslado'),
+        areaRecibeTraslado: getVal('areaRecibeTraslado'),
+        motivoPuente: getCheckedList('motivoPuente'),
+        motivoPuenteOtro: getVal('motivoPuenteOtro'),
+        hospitalRechaza: getVal('hospitalRechaza'),
+        motivoRechazo: getVal('motivoRechazo'),
+        observaciones: getVal('observaciones'),
+
+        nombreMedicoResponsable: getVal('nombreMedicoResponsable'),
+        firmaMedicoResponsable: obtenerFirmaDataUrl('sigCanvas1'),
+        nombreMedicoRecibe: getVal('nombreMedicoRecibe'),
+        firmaMedicoRecibe: obtenerFirmaDataUrl('sigCanvas2'),
+        nombreUsuarioFamiliar: getVal('nombreUsuarioFamiliar'),
+        firmaUsuarioFamiliar: obtenerFirmaDataUrl('sigCanvas3'),
+        nombreTrabajoSocial: getVal('nombreTrabajoSocial'),
+        firmaTrabajoSocial: obtenerFirmaDataUrl('sigCanvas4')
+      };
+    }
+
+    function enviarFRAP() {
+      const payload = construirPayloadFRAP();
+
+      if (!payload.nombrePaciente && !payload.noUnidad && !payload.calleNo) {
+        mostrarToast('Completa al menos No. Unidad, Ubicación o Nombre del Paciente.');
+        document.getElementById('sec1').classList.add('open');
+        document.getElementById('sec2').classList.add('open');
+        return;
+      }
+
+      document.getElementById('btnGuardar').disabled = true;
+      document.getElementById('loadingOverlay').classList.add('show');
+
+      enviarAlServidor(payload,
+        function (res) {
+          document.getElementById('loadingOverlay').classList.remove('show');
+          document.getElementById('btnGuardar').disabled = false;
+
+          if (res && res.exito) {
+            ultimoResultadoPdf = res;
+            document.getElementById('resFolio').textContent = res.folio;
+            document.getElementById('resNombreArchivo').textContent = res.nombreArchivo || '';
+            document.getElementById('btnVerPdf').href = res.pdfUrl;
+            document.getElementById('btnDescargarPdf').href = res.pdfDownloadUrl;
+            document.getElementById('resultOverlay').classList.add('show');
+          } else {
+            alert('Error al guardar: ' + (res && res.error ? res.error : 'Respuesta inválida del servidor.'));
+          }
+        },
+        function (err) {
+          document.getElementById('loadingOverlay').classList.remove('show');
+          document.getElementById('btnGuardar').disabled = false;
+          alert('Error de conexión con Apps Script: ' + (err && err.message ? err.message : err));
+        }
+      );
+    }
+
+    function enviarAlServidor(payload, onOk, onErr) {
+      fetch(WEB_APP_URL, {
+        method: 'POST',
+        mode: 'cors',
+        body: JSON.stringify(payload)
+      })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('Error HTTP: ' + response.status);
+        }
+        return response.json();
+      })
+      .then(onOk)
+      .catch(onErr);
+    }
+
+    function compartirResultado() {
+      if (!ultimoResultadoPdf) return;
+      const texto = `FRAP Digital — Protección Civil Iztapalapa\nFolio: ${ultimoResultadoPdf.folio}\nPDF Oficial: ${ultimoResultadoPdf.pdfUrl}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: 'FRAP ' + ultimoResultadoPdf.folio,
+          text: texto,
+          url: ultimoResultadoPdf.pdfUrl
+        }).catch(function () {});
+      } else {
+        const waUrl = 'https://wa.me/?text=' + encodeURIComponent(texto);
+        window.open(waUrl, '_blank');
+      }
+    }
+
+    function copiarEnlacePdf() {
+      if (!ultimoResultadoPdf) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ultimoResultadoPdf.pdfUrl)
+          .then(function () { mostrarToast('Enlace del PDF copiado al portapapeles.'); })
+          .catch(function () { prompt('Copia este enlace:', ultimoResultadoPdf.pdfUrl); });
+      } else {
+        prompt('Copia este enlace:', ultimoResultadoPdf.pdfUrl);
+      }
+    }
+
+    function iniciarNuevoFRAP() {
+      document.getElementById('resultOverlay').classList.remove('show');
+      document.getElementById('frapForm').reset();
+
+      document.getElementById('contenedorSignos').innerHTML = '';
+      document.getElementById('contenedorFarmacos').innerHTML = '';
+      document.getElementById('contenedorTiv').innerHTML = '';
+      contadorSignos = 0;
+      contadorFarmacos = 0;
+      contadorTiv = 0;
+      agregarTomaSignos();
+      agregarFilaFarmaco();
+      agregarFilaTiv();
+
+      toggleSeccionParto();
+      limpiarEsquemaCorporal();
+      ['sigCanvas1', 'sigCanvas2', 'sigCanvas3', 'sigCanvas4'].forEach(limpiarFirma);
+
+      document.getElementById('alcaldia').value = 'Iztapalapa';
+      const hoy = new Date();
+      document.getElementById('fecha').value =
+        hoy.getFullYear() + '-' +
+        String(hoy.getMonth() + 1).padStart(2, '0') + '-' +
+        String(hoy.getDate()).padStart(2, '0');
+
+      toggleTodosAcordeones(false);
+      document.getElementById('sec1').classList.add('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      mostrarToast('Formulario listo para una nueva atención.');
+    }
+  </script>
+</body>
+</html>
