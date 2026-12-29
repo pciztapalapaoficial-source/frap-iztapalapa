@@ -1,0 +1,26 @@
+{
+  "name": "FRAP Digital — Protección Civil Iztapalapa",
+  "short_name": "FRAP Iztapalapa",
+  "description": "Registro Clínico de Atención Prehospitalaria — Dirección de Protección Civil de la Alcaldía Iztapalapa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#691C32",
+  "theme_color": "#691C32",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "./icon-app.png",
+      "sizes": "512x512 1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-app.png",
+      "sizes": "512x512 1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
